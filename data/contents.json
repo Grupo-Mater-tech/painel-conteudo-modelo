@@ -1,0 +1,22 @@
+[
+  {
+    "id": "exemplo",
+    "title": "EXEMPLO",
+    "slug": "exemplo",
+    "category": 2,
+    "categoryName": "Repositórios e ferramentas",
+    "status": "ideia",
+    "hook": "Gancho de exemplo: troque por um conteúdo seu (ou apague este card).",
+    "script": "- Referência: link do post que inspirou\n- Roteiro: escreva aqui o roteiro do Reel.",
+    "caption": "Legenda do post de exemplo.\n\n💬 Comenta EXEMPLO que eu te mando o link.",
+    "dm": "Oi! Aqui está o link prometido: https://exemplo.com",
+    "ctaKeyword": "EXEMPLO",
+    "sourceHandle": "",
+    "sourceUrl": "",
+    "refLikes": 0,
+    "refComments": 0,
+    "driveUrl": "",
+    "driveFolderId": "",
+    "lot": "exemplo"
+  }
+]

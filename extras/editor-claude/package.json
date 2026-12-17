@@ -1,0 +1,6 @@
+{
+  "name": "editor-claude",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@vercel/blob": "2.6.1" }
+}

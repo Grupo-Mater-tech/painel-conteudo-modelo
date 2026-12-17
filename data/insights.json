@@ -1,0 +1,38 @@
+{
+  "collectedAt": "",
+  "period": {
+    "label": "",
+    "since": "",
+    "until": ""
+  },
+  "profile": {
+    "username": "",
+    "name": "",
+    "bio": "",
+    "followers": 0,
+    "following": 0,
+    "posts": 0,
+    "accountType": "",
+    "link": "",
+    "positioning": ""
+  },
+  "account": {
+    "metrics": [],
+    "viewsByType": [],
+    "viewsByAudience": []
+  },
+  "audience": {
+    "age": [],
+    "gender": [],
+    "cities": [],
+    "countries": [],
+    "languages": [],
+    "note": ""
+  },
+  "activeTimes": {
+    "blocks": [],
+    "topSlots": [],
+    "note": ""
+  },
+  "posts": []
+}

@@ -1,0 +1,36 @@
+# Gatilho do botão "Editar com Claude" do painel.
+# O painel chama a API do GitHub (workflow_dispatch) e este job roda NO PC do dono
+# (runner self-hosted com o rótulo meu-pc). Um job por vez: os outros esperam na fila do GitHub.
+name: Editar com Claude
+run-name: "Claude edita ${{ inputs.projectId }} (${{ inputs.reason }})"
+on:
+  workflow_dispatch:
+    inputs:
+      projectId:
+        description: "id do projeto na fila do editor (edicao-<contentId>)"
+        required: true
+      contentId:
+        description: "id do conteúdo no painel"
+        required: true
+      reason:
+        description: "producao ou ajuste"
+        required: false
+        default: producao
+jobs:
+  editar:
+    runs-on: [self-hosted, windows, meu-pc]
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependências do upload
+        shell: pwsh
+        run: npm ci --no-audit --no-fund
+      - name: Editar, revisar e devolver ao painel
+        shell: pwsh
+        env:
+          PAINEL_URL: https://SEU-PAINEL.vercel.app
+          PROJECT_ID: ${{ inputs.projectId }}
+          CONTENT_ID: ${{ inputs.contentId }}
+          REASON: ${{ inputs.reason }}
+          PAINEL_TOKEN: ${{ secrets.PAINEL_TOKEN }}  # senha do painel (PANEL_ADMIN_TOKEN), quando a proteção de escrita estiver ligada
+        run: python -X utf8 worker/editar.py
